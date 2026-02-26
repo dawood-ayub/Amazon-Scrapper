@@ -23,8 +23,6 @@ def scrape_amazon(driver: Driver, json_file: str):
 
     while True:
         print(f"Scraping page {page_number}...")
-
-        # Scroll the page to load all products
         scroll_page(driver)
 
         soup = BeautifulSoup(driver.page_source, "html.parser")
@@ -44,7 +42,6 @@ def scrape_amazon(driver: Driver, json_file: str):
             page_products.append(product_data)
             products.append(product_data)
 
-        # Alternative div format
         for grid_item in soup.find_all("div", id="gridItemRoot"):
             asin_tag = grid_item.select_one(".p13n-sc-uncoverable-faceout")
             asin = asin_tag["id"] if asin_tag else "N/A"
@@ -71,7 +68,7 @@ def scrape_amazon(driver: Driver, json_file: str):
         
         if next_button:
             next_button[0].click()
-            time.sleep(5)  # Wait for the next page to load
+            time.sleep(5) 
             page_number += 1
         else:
             print("No more pages. Stopping...")
@@ -136,4 +133,5 @@ else:
         writer.writerows(products)
     driver.quit()
     print(f"Scraped {len(products)} products across {page_number} pages!")
+
     print(f"Final data saved to '{csv_file}' and '{json_file}'")
